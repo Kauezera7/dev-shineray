@@ -1,0 +1,620 @@
+/* RESET E CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    background-color: #0a0a0f;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER RESPONSIVO */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 23px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(10, 10, 15, 0.95);
+    border-bottom: 1px solid rgba(190, 11, 11, 0.2);
+}
+
+.logo {
+    font-family: "Orbitron", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #be0b0b;
+    text-shadow: 0 0 10px rgba(190, 11, 11, 0.5);
+}
+
+/* MENU RESPONSIVO */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #be0b0b;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo-principal {
+    min-height: 10vh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 80px;
+    width: 100%;
+     /* Adicionado para compensar a altura do header */
+}
+
+/* CONTAINER DO CARROSSEL */
+.carrossel-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    position: relative;
+}
+
+.slides-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0px;
+    background: rgba(196, 193, 193, 0.7);
+}
+
+/* SLIDES */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.slide.active {
+    display: flex;
+}
+
+.slide-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 30px;
+}
+
+/* IMAGEM */
+.imagem-produto {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.moto-img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* DETALHES */
+.detalhes-produto {
+    flex: 1;
+    padding: 20px;
+}
+
+.tag-promo {
+    color: #be0b0b;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.nome-moto {
+    font-family: "Orbitron", sans-serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.descricao-produto {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* BOTÃO */
+.btn {
+    background: linear-gradient(90deg, #be0b0b, #990d0d);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* CONTROLES */
+.controles {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    z-index: 10;
+}
+
+.btn-seta {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-seta:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.btn-seta svg {
+    fill: white;
+    width: 20px;
+    height: 20px;
+}
+
+/* INDICADORES */
+.indicadores {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+.contador {
+    font-family: "Orbitron", sans-serif;
+    font-size: 20px;
+    color: #be0b0b;
+}
+
+.dots-container {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #be0b0b;
+}
+
+/* ============================================
+   RESPONSIVIDADE PARA TODOS OS DISPOSITIVOS
+   ============================================ */
+
+/* 1. CELULARES PEQUENOS (até 480px) */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px 5%;
+    }
+    
+    .logo {
+        font-size: 22px;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    nav ul li a {
+        font-size: 14px;
+    }
+    
+    .conteudo-principal {
+        
+        margin-top: 83px;
+        padding: 0 0% 0px;
+    }
+    
+    .carrossel-container {
+        height: 400px;
+    }
+    
+    .slide-content {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    .imagem-produto {
+        height: 40%;
+        padding: 10px;
+    }
+    
+    .moto-img {
+        max-height: 150px;
+    }
+    
+    .detalhes-produto {
+        height: 60%;
+        padding: 10px;
+        text-align: center;
+    }
+    
+    .nome-moto {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    
+    .descricao-produto {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+    
+    .controles {
+        padding: 0 5px;
+    }
+    
+    .btn-seta {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .btn-seta svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .indicadores {
+        bottom: 15px;
+        padding: 8px 15px;
+        gap: 15px;
+    }
+    
+    .contador {
+        font-size: 16px;
+    }
+    
+    .dots-container {
+        gap: 8px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+/* 2. CELULARES MÉDIOS (481px - 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+    .conteudo-principal {
+        margin-top: 85px;
+        padding: 0% 0px;
+    }
+    
+    .carrossel-container {
+        height: 420px;
+    }
+    
+    .slide-content {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .imagem-produto {
+        height: 45%;
+    }
+    
+    .moto-img {
+        max-height: 180px;
+    }
+    
+    .detalhes-produto {
+        height: 55%;
+        text-align: center;
+    }
+    
+    .nome-moto {
+        font-size: 26px;
+    }
+    
+    .descricao-produto {
+        font-size: 14px;
+    }
+}
+
+/* 3. CELULARES GRANDES (601px - 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+    .carrossel-container {
+        height: 450px;
+    }
+    
+    .slide-content {
+        flex-direction: column;
+        padding: 25px;
+    }
+    
+    .imagem-produto {
+        height: 50%;
+    }
+    
+    .moto-img {
+        max-height: 220px;
+    }
+    
+    .detalhes-produto {
+        height: 50%;
+        text-align: center;
+    }
+    
+    .nome-moto {
+        font-size: 30px;
+    }
+}
+
+/* 4. TABLETS (769px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .carrossel-container {
+        height: 480px;
+        max-width: 900px;
+    }
+    
+    .slide-content {
+        padding: 30px;
+    }
+    
+    .moto-img {
+        max-height: 250px;
+    }
+    
+    .nome-moto {
+        font-size: 32px;
+    }
+    
+    .descricao-produto {
+        font-size: 15px;
+    }
+}
+
+/* 5. TABLETS GRANDES (993px - 1200px) */
+@media (min-width: 993px) and (max-width: 1200px) {
+    .carrossel-container {
+        height: 500px;
+        max-width: 1100px;
+    }
+    
+    .moto-img {
+        max-height: 280px;
+    }
+    
+    .nome-moto {
+        font-size: 34px;
+    }
+}
+
+/* 6. DESKTOP (1201px em diante) */
+@media (min-width: 1201px) {
+
+    .conteudo-principal{
+        margin-top: 1px;
+        padding: 6% 0px;
+        
+        }
+
+    .carrossel-container {
+        height: 550px;
+        max-width: 1200px;
+    }
+    
+    .moto-img {
+        max-height: 320px;
+    }
+    
+    .nome-moto {
+        font-size: 36px;
+    }
+}
+
+/* 7. ORIENTAÇÃO PAISAGEM - CELULAR */
+@media (max-height: 500px) and (orientation: landscape) {
+    header {
+        padding: 10px 5%;
+    }
+    
+    .conteudo-principal {
+        margin-top: 80px;
+        padding: 0 5% 40px;
+    }
+    
+    .carrossel-container {
+        height: 300px;
+    }
+    
+    .slide-content {
+        flex-direction: row;
+        padding: 15px;
+    }
+    
+    .imagem-produto {
+        height: 100%;
+        flex: 0.8;
+    }
+    
+    .moto-img {
+        max-height: 200px;
+    }
+    
+    .detalhes-produto {
+        height: 100%;
+        flex: 1.2;
+        padding: 10px;
+    }
+    
+    .nome-moto {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    .descricao-produto {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .btn {
+        padding: 8px 20px;
+        font-size: 12px;
+    }
+}
+
+/* 8. TELAS MUITO GRANDES (4K) */
+@media (min-width: 2000px) {
+    .carrossel-container {
+        max-width: 1600px;
+        height: 700px;
+    }
+    
+    .moto-img {
+        max-height: 400px;
+    }
+    
+    .nome-moto {
+        font-size: 48px;
+    }
+    
+    .descricao-produto {
+        font-size: 18px;
+    }
+    
+    .btn {
+        padding: 15px 40px;
+        font-size: 18px;
+    }
+}
+
+/* 9. AJUSTES PARA DISPOSITIVOS COM TELA PEQUENA */
+@media (max-width: 350px) {
+    .logo {
+        font-size: 18px;
+    }
+    
+    nav ul {
+        gap: 10px;
+    }
+    
+    nav ul li a {
+        font-size: 12px;
+    }
+    
+    .nome-moto {
+        font-size: 18px;
+    }
+    
+    .descricao-produto {
+        font-size: 12px;
+    }
+    
+    .btn {
+        padding: 8px 20px;
+        font-size: 12px;
+    }
+}
+
+/* 10. DISPOSITIVOS COM ALTA DENSIDADE DE PIXELS */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo {
+        text-shadow: 0 0 15px rgba(190, 11, 11, 0.7);
+    }
+    
+    .btn {
+        box-shadow: 0 4px 15px rgba(190, 11, 11, 0.3);
+    }
+}
+
+/* Garantir que o conteúdo não fique muito apertado */
+.slide-content {
+    box-sizing: border-box;
+}
+
+/* Evitar que texto quebre de forma estranha */
+.nome-moto, .descricao-produto {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Melhorar legibilidade em telas pequenas */
+@media (max-width: 768px) {
+    .descricao-produto br {
+        display: none; /* Remove quebras de linha em mobile */
+    }
+    
+    .descricao-produto {
+        display: block;
+    }
+}
+
+/* Ajuste para quando o teclado virtual aparece em mobile */
+@media (max-height: 400px) {
+    .conteudo-principal {
+        margin-top: 70px;
+        padding-bottom: 30px;
+    }
+    
+    .carrossel-container {
+        height: 250px;
+    }
+}
